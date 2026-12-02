@@ -1,705 +1,157 @@
 package vgt.models;
 
-import java.sql.*;
+import com.mongodb.client.MongoCollection;
 import java.util.ArrayList;
-import sparsh.javaee.healix.MyLib;
+import java.util.List;
+import java.util.Objects;
+import java.util.regex.Pattern;
+import org.bson.Document;
+import sparsh.javaee.healix.MongoStore;
 
-public class DoctorModels
-{
-    private String doctor_id;
-    private String doctor_name;
-    private String speciality;
-    private String qualification;
-    private String experience;
-    private String open_timing;
-    private String close_timing;
-    private String email_of_hospital;
-    private String contact;
-    private String email;
-    private String password;
-    private String conf_password;
+import static com.mongodb.client.model.Filters.*;
+import static com.mongodb.client.model.Updates.*;
 
-    private int monday;
-    private int tuesday;
-    private int wednesday;
-    private int thursday;
-    private int friday;
-    private int saturday;
-    private int sunday;
+public class DoctorModels {
+    private String doctor_id, doctor_name, speciality, qualification, experience, open_timing, close_timing;
+    private String email_of_hospital, contact, email, password, conf_password;
+    private int monday, tuesday, wednesday, thursday, friday, saturday, sunday;
 
-    public DoctorModels()
-    {
+    public DoctorModels() { }
+    public DoctorModels(String doctor_id, String doctor_name, String speciality, String qualification, String experience,
+            String open_timing, String close_timing, String email_of_hospital, String contact, String email,
+            String password, String conf_password, int monday, int tuesday, int wednesday, int thursday,
+            int friday, int saturday, int sunday) {
+        this.doctor_id = doctor_id; this.doctor_name = doctor_name; this.speciality = speciality;
+        this.qualification = qualification; this.experience = experience; this.open_timing = open_timing;
+        this.close_timing = close_timing; this.email_of_hospital = email_of_hospital; this.contact = contact;
+        this.email = email; this.password = password; this.conf_password = conf_password;
+        this.monday = monday; this.tuesday = tuesday; this.wednesday = wednesday; this.thursday = thursday;
+        this.friday = friday; this.saturday = saturday; this.sunday = sunday;
     }
 
-    public DoctorModels(String doctor_id,String doctor_name,String speciality,
-            String qualification,String experience,String open_timing,
-            String close_timing,String email_of_hospital,String contact,
-            String email,String password,String conf_password,
-            int monday,int tuesday,int wednesday,
-            int thursday,int friday,int saturday,int sunday)
-    {
-        this.doctor_id=doctor_id;
-        this.doctor_name=doctor_name;
-        this.speciality=speciality;
-        this.qualification=qualification;
-        this.experience=experience;
-        this.open_timing=open_timing;
-        this.close_timing=close_timing;
-        this.email_of_hospital=email_of_hospital;
-        this.contact=contact;
-        this.email=email;
-        this.password=password;
-        this.conf_password=conf_password;
+    public String getDoctor_id() { return doctor_id; }
+    public void setDoctor_id(String v) { doctor_id = v; }
+    public String getDoctor_name() { return doctor_name; }
+    public void setDoctor_name(String v) { doctor_name = v; }
+    public String getSpeciality() { return speciality; }
+    public void setSpeciality(String v) { speciality = v; }
+    public String getQualification() { return qualification; }
+    public void setQualification(String v) { qualification = v; }
+    public String getExperience() { return experience; }
+    public void setExperience(String v) { experience = v; }
+    public String getOpen_timing() { return open_timing; }
+    public void setOpen_timing(String v) { open_timing = v; }
+    public String getClose_timing() { return close_timing; }
+    public void setClose_timing(String v) { close_timing = v; }
+    public String getEmail_of_hospital() { return email_of_hospital; }
+    public void setEmail_of_hospital(String v) { email_of_hospital = v; }
+    public String getContact() { return contact; }
+    public void setContact(String v) { contact = v; }
+    public String getEmail() { return email; }
+    public void setEmail(String v) { email = v; }
+    public String getPassword() { return password; }
+    public void setPassword(String v) { password = v; }
+    public String getConf_password() { return conf_password; }
+    public void setConf_password(String v) { conf_password = v; }
+    public int getMonday() { return monday; }
+    public void setMonday(int v) { monday = v; }
+    public int getTuesday() { return tuesday; }
+    public void setTuesday(int v) { tuesday = v; }
+    public int getWednesday() { return wednesday; }
+    public void setWednesday(int v) { wednesday = v; }
+    public int getThursday() { return thursday; }
+    public void setThursday(int v) { thursday = v; }
+    public int getFriday() { return friday; }
+    public void setFriday(int v) { friday = v; }
+    public int getSaturday() { return saturday; }
+    public void setSaturday(int v) { saturday = v; }
+    public int getSunday() { return sunday; }
+    public void setSunday(int v) { sunday = v; }
 
-        this.monday=monday;
-        this.tuesday=tuesday;
-        this.wednesday=wednesday;
-        this.thursday=thursday;
-        this.friday=friday;
-        this.saturday=saturday;
-        this.sunday=sunday;
+    private Document toDocument() {
+        return new Document("doctor_id", doctor_id).append("doctor_name", doctor_name).append("speciality", speciality)
+                .append("qualification", qualification).append("experience", experience).append("open_timing", open_timing)
+                .append("close_timing", close_timing).append("email_of_hospital", email_of_hospital).append("contact", contact)
+                .append("email", email).append("monday", monday).append("tuesday", tuesday).append("wednesday", wednesday)
+                .append("thursday", thursday).append("friday", friday).append("saturday", saturday).append("sunday", sunday);
     }
 
-    public String getDoctor_id()
-    {
-        return doctor_id;
+    private static DoctorModels fromDocument(Document d) {
+        if (d == null) return null;
+        DoctorModels x = new DoctorModels();
+        x.setDoctor_id(MongoStore.text(d, "doctor_id")); x.setDoctor_name(MongoStore.text(d, "doctor_name"));
+        x.setSpeciality(MongoStore.text(d, "speciality")); x.setQualification(MongoStore.text(d, "qualification"));
+        x.setExperience(MongoStore.text(d, "experience")); x.setOpen_timing(MongoStore.text(d, "open_timing"));
+        x.setClose_timing(MongoStore.text(d, "close_timing")); x.setEmail_of_hospital(MongoStore.text(d, "email_of_hospital"));
+        x.setContact(MongoStore.text(d, "contact")); x.setEmail(MongoStore.text(d, "email"));
+        x.setMonday(MongoStore.integer(d, "monday")); x.setTuesday(MongoStore.integer(d, "tuesday"));
+        x.setWednesday(MongoStore.integer(d, "wednesday")); x.setThursday(MongoStore.integer(d, "thursday"));
+        x.setFriday(MongoStore.integer(d, "friday")); x.setSaturday(MongoStore.integer(d, "saturday"));
+        x.setSunday(MongoStore.integer(d, "sunday"));
+        return x;
     }
 
-    public void setDoctor_id(String doctor_id)
-    {
-        this.doctor_id=doctor_id;
-    }
-
-    public String getDoctor_name()
-    {
-        return doctor_name;
-    }
-
-    public void setDoctor_name(String doctor_name)
-    {
-        this.doctor_name=doctor_name;
-    }
-
-    public String getSpeciality()
-    {
-        return speciality;
-    }
-
-    public void setSpeciality(String speciality)
-    {
-        this.speciality=speciality;
-    }
-
-    public String getQualification()
-    {
-        return qualification;
-    }
-
-    public void setQualification(String qualification)
-    {
-        this.qualification=qualification;
-    }
-
-    public String getExperience()
-    {
-        return experience;
-    }
-
-    public void setExperience(String experience)
-    {
-        this.experience=experience;
-    }
-
-    public String getOpen_timing()
-    {
-        return open_timing;
-    }
-
-    public void setOpen_timing(String open_timing)
-    {
-        this.open_timing=open_timing;
-    }
-
-    public String getClose_timing()
-    {
-        return close_timing;
-    }
-
-    public void setClose_timing(String close_timing)
-    {
-        this.close_timing=close_timing;
-    }
-
-    public String getEmail_of_hospital()
-    {
-        return email_of_hospital;
-    }
-
-    public void setEmail_of_hospital(String email_of_hospital)
-    {
-        this.email_of_hospital=email_of_hospital;
-    }
-
-    public String getContact()
-    {
-        return contact;
-    }
-
-    public void setContact(String contact)
-    {
-        this.contact=contact;
-    }
-
-    public String getEmail()
-    {
-        return email;
-    }
-
-    public void setEmail(String email)
-    {
-        this.email=email;
-    }
-
-    public String getPassword()
-    {
-        return password;
-    }
-
-    public void setPassword(String password)
-    {
-        this.password=password;
-    }
-
-    public String getConf_password()
-    {
-        return conf_password;
-    }
-
-    public void setConf_password(String conf_password)
-    {
-        this.conf_password=conf_password;
-    }
-
-    public int getMonday()
-    {
-        return monday;
-    }
-
-    public void setMonday(int monday)
-    {
-        this.monday=monday;
-    }
-
-    public int getTuesday()
-    {
-        return tuesday;
-    }
-
-    public void setTuesday(int tuesday)
-    {
-        this.tuesday=tuesday;
-    }
-
-    public int getWednesday()
-    {
-        return wednesday;
-    }
-
-    public void setWednesday(int wednesday)
-    {
-        this.wednesday=wednesday;
-    }
-
-    public int getThursday()
-    {
-        return thursday;
-    }
-
-    public void setThursday(int thursday)
-    {
-        this.thursday=thursday;
-    }
-
-    public int getFriday()
-    {
-        return friday;
-    }
-
-    public void setFriday(int friday)
-    {
-        this.friday=friday;
-    }
-
-    public int getSaturday()
-    {
-        return saturday;
-    }
-
-    public void setSaturday(int saturday)
-    {
-        this.saturday=saturday;
-    }
-
-    public int getSunday()
-    {
-        return sunday;
-    }
-
-    public void setSunday(int sunday)
-    {
-        this.sunday=sunday;
-    }
-
-    
-    
-    public int SaveDoctor()
-    {
-        int a=0;
-
-        try
-        {
-            if(!password.equals(conf_password))
-            {
-                return 0;
-            }
-
-            MyLib obj=new MyLib();
-            Connection cn=obj.db_connect();
-
-            String sql1="insert into doctordata values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-            
-            
-            
-            PreparedStatement p1=cn.prepareStatement(sql1);
-            
-            p1.setString(1,email);
-            p1.setInt(2, 0);
-            p1.setString(3,doctor_name);
-            p1.setString(4,speciality);
-            p1.setString(5,qualification);
-            p1.setString(6,experience);
-            p1.setString(7,open_timing);
-            p1.setString(8,close_timing);
-            p1.setString(9,email_of_hospital);
-            p1.setString(10,contact);
-            
-            p1.setInt(11,monday);
-            p1.setInt(12,tuesday);
-            p1.setInt(13,wednesday);
-            p1.setInt(14,thursday);
-            p1.setInt(15,friday);
-            p1.setInt(16,saturday);
-            p1.setInt(17,sunday);
-
-            
-            int x=p1.executeUpdate();
-
-            String sql2="insert into logindata values(?,?,?)";
-
-            PreparedStatement p2=cn.prepareStatement(sql2);
-
-            p2.setString(1,email);
-            p2.setString(2,password);
-            p2.setString(3,"doctor");
-
-            int y=p2.executeUpdate();
-
-            if(x==1 && y==1)
-            {
-                a=1;
-            }
-
-            p1.close();
-            p2.close();
-            cn.close();
+    public int SaveDoctor() {
+        if (!Objects.equals(password, conf_password) || email == null) return 0;
+        MongoCollection<Document> doctors = MongoStore.collection("doctors");
+        MongoCollection<Document> users = MongoStore.collection("users");
+        if (users.find(eq("email", email)).first() != null) return 0;
+        doctor_id = Long.toString(MongoStore.nextId("doctors", "doctor_id"));
+        doctors.insertOne(toDocument());
+        try {
+            users.insertOne(new Document("email", email).append("password", password).append("usertype", "doctor"));
+            return 1;
+        } catch (RuntimeException ex) {
+            doctors.deleteOne(eq("email", email));
+            return 0;
         }
-        catch(Exception e)
-        {
-            System.out.println("SaveDoctor : "+e);
-        }
-
-        return a;
-    }
-    
-    
-    
-    public int UpdateDoctor()
-    {
-        int a=0;
-        try
-        {
-            MyLib obj= new MyLib();
-            Connection cn = obj.db_connect();
-            
-            String s1="update doctordata set doctor_name=?, speciality=?, qualification=?, experience=?, open_timing=?, close_timing=?, contact=?, monday=?, tuesday=?, wednesday=?, thursday=?, friday=?, saturday=?, sunday=? where doctor_id=?";
-            String s2="update logindata set password=? where email=?";
-            
-            PreparedStatement p1= cn.prepareStatement(s1);
-            PreparedStatement p2= cn.prepareStatement(s2);
-            
-            p1.setString(1, doctor_name);
-            p1.setString(2, speciality);
-            p1.setString(3, qualification);
-            p1.setString(4, experience);
-            p1.setString(5, open_timing);
-            p1.setString(6, close_timing);
-            p1.setString(7, contact);
-            p1.setInt(8, monday);
-            p1.setInt(9, tuesday);
-            p1.setInt(10, wednesday);
-            p1.setInt(11, thursday);
-            p1.setInt(12, friday);
-            p1.setInt(13, saturday);
-            p1.setInt(14, sunday);
-            p1.setString(15, doctor_id);
-            
-            p2.setString(1, password);
-            p2.setString(2, email);
-            
-            int x= p1.executeUpdate();
-            int y= p2.executeUpdate();
-            
-            if(x==1 && y==1) a=1;
-        }
-        catch(Exception e)
-        {
-            System.out.println("Error: "+e);
-        }
-        return a;
-    }
-    
-    
-    public int DeleteDoctor()
-    {
-        int a=0;
-
-        try
-        {
-            MyLib obj=new MyLib();
-            Connection cn=obj.db_connect();
-
-            String sql1=
-            "delete from doctordata where doctor_id=?";
-
-            PreparedStatement p1=
-            cn.prepareStatement(sql1);
-
-            p1.setString(1,doctor_id);
-
-            int x=p1.executeUpdate();
-
-            String sql2=
-            "delete from logindata where email=?";
-
-            PreparedStatement p2=
-            cn.prepareStatement(sql2);
-
-            p2.setString(1,email);
-
-            p2.executeUpdate();
-
-            if(x==1)
-            {
-                a=1;
-            }
-
-            p1.close();
-            p2.close();
-            cn.close();
-        }
-        catch(Exception e)
-        {
-            System.out.println("DeleteDoctor : "+e);
-        }
-
-        return a;
     }
 
-    public static ArrayList<DoctorModels> getDoctors()
-    {
-        ArrayList<DoctorModels> data = new ArrayList<>();
-
-        try
-        {
-            MyLib obj = new MyLib();
-            Connection cn = obj.db_connect();
-
-            String sql = "select * from doctordata";
-
-            PreparedStatement p = cn.prepareStatement(sql);
-
-            ResultSet r = p.executeQuery();
-
-            while(r.next())
-            {
-                DoctorModels doc = new DoctorModels();
-
-                doc.setDoctor_id(r.getString("doctor_id"));
-                doc.setDoctor_name(r.getString("doctor_name"));
-                doc.setSpeciality(r.getString("speciality"));
-                doc.setQualification(r.getString("qualification"));
-                doc.setExperience(r.getString("experience"));
-                doc.setOpen_timing(r.getString("open_timing"));
-                doc.setClose_timing(r.getString("close_timing"));
-                doc.setEmail_of_hospital(r.getString("email_of_hospital"));
-                doc.setContact(r.getString("contact"));
-                doc.setEmail(r.getString("email"));
-
-                doc.setMonday(r.getInt("monday"));
-                doc.setTuesday(r.getInt("tuesday"));
-                doc.setWednesday(r.getInt("wednesday"));
-                doc.setThursday(r.getInt("thursday"));
-                doc.setFriday(r.getInt("friday"));
-                doc.setSaturday(r.getInt("saturday"));
-                doc.setSunday(r.getInt("sunday"));
-
-                data.add(doc);
-            }
-
-            r.close();
-            p.close();
-            cn.close();
-        }
-        catch(Exception e)
-        {
-            System.out.println("getDoctors : " + e);
-        }
-
-        return data;
+    public int UpdateDoctor() {
+        MongoCollection<Document> doctors = MongoStore.collection("doctors");
+        Document changes = new Document("doctor_name", doctor_name).append("speciality", speciality)
+                .append("qualification", qualification).append("experience", experience).append("open_timing", open_timing)
+                .append("close_timing", close_timing).append("contact", contact).append("monday", monday)
+                .append("tuesday", tuesday).append("wednesday", wednesday).append("thursday", thursday)
+                .append("friday", friday).append("saturday", saturday).append("sunday", sunday);
+        boolean doctorUpdated = doctors.updateOne(MongoStore.idFilter("doctor_id", doctor_id), new Document("$set", changes)).getMatchedCount() > 0;
+        boolean userUpdated = MongoStore.collection("users").updateOne(eq("email", email), set("password", password)).getMatchedCount() > 0;
+        return doctorUpdated && userUpdated ? 1 : 0;
     }
 
-    public static DoctorModels getDoctorById(String doctor_id)
-    {
-        DoctorModels doc = null;
-
-        try
-        {
-            MyLib obj = new MyLib();
-            Connection cn = obj.db_connect();
-
-            String sql =
-            "select * from doctordata where doctor_id=?";
-
-            PreparedStatement p = cn.prepareStatement(sql);
-
-            p.setString(1, doctor_id);
-
-            ResultSet r = p.executeQuery();
-
-            if(r.next())
-            {
-                doc = new DoctorModels();
-
-                doc.setDoctor_id(r.getString("doctor_id"));
-                doc.setDoctor_name(r.getString("doctor_name"));
-                doc.setSpeciality(r.getString("speciality"));
-                doc.setQualification(r.getString("qualification"));
-                doc.setExperience(r.getString("experience"));
-                doc.setOpen_timing(r.getString("open_timing"));
-                doc.setClose_timing(r.getString("close_timing"));
-                doc.setEmail_of_hospital(r.getString("email_of_hospital"));
-                doc.setContact(r.getString("contact"));
-                doc.setEmail(r.getString("email"));
-
-                doc.setMonday(r.getInt("monday"));
-                doc.setTuesday(r.getInt("tuesday"));
-                doc.setWednesday(r.getInt("wednesday"));
-                doc.setThursday(r.getInt("thursday"));
-                doc.setFriday(r.getInt("friday"));
-                doc.setSaturday(r.getInt("saturday"));
-                doc.setSunday(r.getInt("sunday"));
-            }
-
-            r.close();
-            p.close();
-            cn.close();
-        }
-        catch(Exception e)
-        {
-            System.out.println("getDoctorById : " + e);
-        }
-
-        return doc;
+    public int DeleteDoctor() {
+        long deleted = MongoStore.collection("doctors").deleteOne(MongoStore.idFilter("doctor_id", doctor_id)).getDeletedCount();
+        MongoStore.collection("users").deleteOne(eq("email", email));
+        return deleted > 0 ? 1 : 0;
     }
 
-
-    public static ArrayList<DoctorModels> getDoctorsByHospital(String email_of_hospital)
-    {
-        ArrayList<DoctorModels> data = new ArrayList<>();
-
-        try
-        {
-            MyLib obj = new MyLib();
-            Connection cn = obj.db_connect();
-
-            String sql ="select * from doctordata where email_of_hospital=?";
-            
-            PreparedStatement p = cn.prepareStatement(sql);
-            
-            p.setString(1, email_of_hospital);
-
-            ResultSet r = p.executeQuery();
-            
-            while(r.next())
-            {
-                DoctorModels doc = new DoctorModels();
-
-                doc.setEmail(r.getString("email"));
-                doc.setDoctor_id(r.getString("doctor_id"));
-                doc.setDoctor_name(r.getString("doctor_name"));
-                doc.setSpeciality(r.getString("speciality"));
-                doc.setQualification(r.getString("qualification"));
-                doc.setExperience(r.getString("experience"));
-                doc.setOpen_timing(r.getString("open_timing"));
-                doc.setClose_timing(r.getString("close_timing"));
-                doc.setEmail_of_hospital(r.getString("email_of_hospital"));
-                doc.setContact(r.getString("contact"));
-                
-
-                doc.setMonday(r.getInt("monday"));
-                doc.setTuesday(r.getInt("tuesday"));
-                doc.setWednesday(r.getInt("wednesday"));
-                doc.setThursday(r.getInt("thursday"));
-                doc.setFriday(r.getInt("friday"));
-                doc.setSaturday(r.getInt("saturday"));
-                doc.setSunday(r.getInt("sunday"));
-
-                
-                data.add(doc);
-            }
-
-            r.close();
-            p.close();
-            cn.close();
-        }
-        catch(Exception e)
-        {
-            System.out.println("getDoctorsByHospital : " + e);
-        }
-
-        return data;
-    }
-    
-    //running in DoctorHome
-    public static DoctorModels getDoctorByEmail(String email)
-    {
-        DoctorModels ad=null;
-
-        try
-        {
-            MyLib obj=new MyLib();
-            Connection cn=obj.db_connect();
-
-            String sql=
-            "select * from doctordata where email=?";
-
-            PreparedStatement p=cn.prepareStatement(sql);
-            p.setString(1,email);
-
-            ResultSet r=p.executeQuery();
-
-            if(r.next())
-            {
-                ad = new DoctorModels();
-
-                ad.setDoctor_id(r.getString("doctor_id"));
-                ad.setDoctor_name(r.getString("doctor_name"));
-                ad.setSpeciality(r.getString("speciality"));
-                ad.setQualification(r.getString("qualification"));
-                ad.setExperience(r.getString("experience"));
-                ad.setOpen_timing(r.getString("open_timing"));
-                ad.setClose_timing(r.getString("close_timing"));
-                ad.setEmail_of_hospital(r.getString("email_of_hospital"));
-                ad.setContact(r.getString("contact"));
-                ad.setEmail(r.getString("email"));
-
-                ad.setMonday(r.getInt("monday"));
-                ad.setTuesday(r.getInt("tuesday"));
-                ad.setWednesday(r.getInt("wednesday"));
-                ad.setThursday(r.getInt("thursday"));
-                ad.setFriday(r.getInt("friday"));
-                ad.setSaturday(r.getInt("saturday"));
-                ad.setSunday(r.getInt("sunday"));
-            }
-
-            r.close();
-            p.close();
-            cn.close();
-
-            
-        }
-        catch(Exception e)
-        {
-            System.out.println("getAdminByEmail : "+e);
-        }
-
-            return ad;
-    }
-    
-    public static ArrayList<DoctorModels> searchDoctors(
-    String hospitalEmail,
-    String search)
-    {
-        ArrayList<DoctorModels> list=
-        new ArrayList<>();
-
-        try
-        {
-            MyLib obj=new MyLib();
-            Connection cn=obj.db_connect();
-
-            String sql=
-            "select * from doctordata "
-            + "where email_of_hospital=? "
-            + "and (doctor_name like ? "
-            + "or speciality like ?)";
-
-            PreparedStatement ps=
-            cn.prepareStatement(sql);
-
-            ps.setString(1,hospitalEmail);
-            ps.setString(2,"%"+search+"%");
-            ps.setString(3,"%"+search+"%");
-
-            ResultSet rs=
-            ps.executeQuery();
-
-            while(rs.next())
-            {
-                DoctorModels d=
-                new DoctorModels();
-
-                d.setDoctor_id(rs.getString("doctor_id"));
-                d.setDoctor_name(rs.getString("doctor_name"));
-                d.setSpeciality(rs.getString("speciality"));
-                d.setQualification(rs.getString("qualification"));
-                d.setExperience(rs.getString("experience"));
-                d.setOpen_timing(rs.getString("open_timing"));
-                d.setClose_timing(rs.getString("close_timing"));
-                d.setContact(rs.getString("contact"));
-                d.setEmail(rs.getString("email"));
-
-                d.setMonday(rs.getInt("monday"));
-                d.setTuesday(rs.getInt("tuesday"));
-                d.setWednesday(rs.getInt("wednesday"));
-                d.setThursday(rs.getInt("thursday"));
-                d.setFriday(rs.getInt("friday"));
-                d.setSaturday(rs.getInt("saturday"));
-                d.setSunday(rs.getInt("sunday"));
-
-                list.add(d);
-            }
-
-            rs.close();
-            ps.close();
-            cn.close();
-        }
-        catch(Exception e)
-        {
-            System.out.println(e);
-        }
-
+    public static ArrayList<DoctorModels> getDoctors() {
+        ArrayList<DoctorModels> list = new ArrayList<>();
+        MongoStore.collection("doctors").find().sort(new Document("doctor_name", 1)).forEach(d -> list.add(fromDocument(d)));
         return list;
     }
-    
+
+    public static DoctorModels getDoctorById(String id) {
+        return fromDocument(MongoStore.collection("doctors").find(MongoStore.idFilter("doctor_id", id)).first());
+    }
+
+    public static ArrayList<DoctorModels> getDoctorsByHospital(String hospitalEmail) {
+        ArrayList<DoctorModels> list = new ArrayList<>();
+        MongoStore.collection("doctors").find(eq("email_of_hospital", hospitalEmail))
+                .sort(new Document("doctor_name", 1)).forEach(d -> list.add(fromDocument(d)));
+        return list;
+    }
+
+    public static DoctorModels getDoctorByEmail(String email) {
+        return fromDocument(MongoStore.collection("doctors").find(eq("email", email)).first());
+    }
+
+    public static ArrayList<DoctorModels> searchDoctors(String hospitalEmail, String search) {
+        ArrayList<DoctorModels> list = new ArrayList<>();
+        Pattern match = Pattern.compile(Pattern.quote(search == null ? "" : search), Pattern.CASE_INSENSITIVE);
+        MongoStore.collection("doctors").find(and(eq("email_of_hospital", hospitalEmail),
+                or(regex("doctor_name", match), regex("speciality", match))))
+                .sort(new Document("doctor_name", 1)).forEach(d -> list.add(fromDocument(d)));
+        return list;
+    }
 }

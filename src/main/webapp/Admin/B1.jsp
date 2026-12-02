@@ -1,4 +1,3 @@
-<%@page import="java.sql.*" %>
 
 <%
     session = request.getSession(false);
@@ -26,3 +25,4 @@
     }
 
 %>
+

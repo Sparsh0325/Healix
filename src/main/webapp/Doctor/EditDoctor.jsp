@@ -1,7 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="vgt.models.DoctorModels"%>
-<%@page import="sparsh.javaee.healix.MyLib"%>
-<%@page import="java.sql.*"%>
+<%@page import="vgt.models.LoginModels"%>
+
 <%
     String docId = request.getParameter("H1");
     String email = request.getParameter("H2");
@@ -29,20 +29,7 @@
     }
 
     if (doc != null) {
-        try {
-            MyLib obj = new MyLib();
-            Connection cn = obj.db_connect();
-            String sql = "SELECT password FROM logindata WHERE email=?";
-            PreparedStatement ps = cn.prepareStatement(sql);
-            ps.setString(1, doc.getEmail());
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                password = rs.getString("password");
-            }
-            rs.close();
-            ps.close();
-            cn.close();
-        } catch(Exception e) {}
+        password = LoginModels.getPasswordByEmail(doc.getEmail());
     }
 %>
 <!DOCTYPE html>
@@ -210,3 +197,4 @@
 
 </body>
 </html>
+
