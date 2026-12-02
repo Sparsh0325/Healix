@@ -1,0 +1,7 @@
+@import url('../../css/healix.css');
+
+/* Admin Portal Specific Overrides */
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}

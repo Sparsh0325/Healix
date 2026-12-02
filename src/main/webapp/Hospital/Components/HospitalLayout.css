@@ -1,0 +1,7 @@
+@import url('../../css/healix.css');
+
+/* Hospital Workspace Specific Overrides */
+.hospital-shell {
+    display: flex;
+    min-height: 100vh;
+}

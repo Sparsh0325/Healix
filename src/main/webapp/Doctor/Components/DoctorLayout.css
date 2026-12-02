@@ -1,0 +1,7 @@
+@import url('../../css/healix.css');
+
+/* Doctor Workspace Specific Overrides */
+.doctor-shell {
+    display: flex;
+    min-height: 100vh;
+}
